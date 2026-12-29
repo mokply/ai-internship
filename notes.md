@@ -201,3 +201,37 @@ For example, clicking a button or changing a slider triggers a rerun.
 ### Day 3 Outcome
 
 Successfully created my first AI-powered web application using Streamlit. The application accepts user questions, allows custom answer styles and word limits, and displays
+
+## Day 4 – Notes Summarizer
+
+### Objective
+Built a Streamlit application that summarises lecture notes and generates interactive quizzes using Gemini.
+
+### Features Implemented
+- Accepts pasted text as input.
+- Supports PDF uploads.
+- Extracts text from PDF files using pypdf.
+- Generates summaries of maximum five sentences.
+- Extracts up to eight key terms.
+- Generates 3–10 multiple-choice questions.
+- Allows users to attempt quizzes.
+- Calculates quiz scores.
+
+### Concepts Learned
+- Reading PDF files using PdfReader.
+- Extracting text from PDF pages.
+- Creating reusable Python functions.
+- Generating structured JSON responses.
+- Using Streamlit radio buttons, sliders and file uploaders.
+- Using st.session_state to preserve results across reruns.
+- Calculating quiz scores using Python.
+
+### Testing
+- Tested the application using pasted database normalisation notes.
+- Successfully generated a summary, key terms and five MCQs.
+- Attempted the quiz and calculated the score.
+- Tested the application using an uploaded PDF.
+- Successfully generated a summary and quiz from the PDF.
+
+### Outcome
+Successfully developed a Notes Summarizer application that accepts both text and PDF inputs and generates summaries, key terms and interactive quizzes.
