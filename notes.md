@@ -67,3 +67,31 @@
 - Observed differences in language, formatting and word limits.
 - Understood the concept of AI hallucination.
 - Learned the importance of checking AI-generated information.
+
+### Day 2: Prompt Engineering Mini Experiment
+
+I tested three different prompt versions using Gemini to understand how prompt instructions affect the output.
+
+**Version A – Basic Prompt ("Summarise this")**
+- Attempt 1: Invalid JSON.
+- Attempt 2: Invalid JSON.
+- Attempt 3: Invalid JSON.
+- Observation: Gemini returned normal text summaries instead of JSON because no specific output format was requested.
+
+**Version B – JSON Rules**
+- Attempt 1: Valid JSON.
+- Attempt 2: Valid JSON.
+- Attempt 3: Valid JSON.
+- Observation: All three responses contained the required `summary` and `key_terms` fields. Explicit JSON instructions helped produce structured output.
+
+**Version C – JSON Rules + Example**
+- Attempt 1: Valid JSON.
+- Attempt 2: Valid JSON.
+- Attempt 3: Valid JSON.
+- Observation: All three responses followed the given JSON structure. Providing an example helped demonstrate the expected output format.
+
+**Conclusion:**
+
+Version B and Version C both produced valid JSON in all three attempts. Version A produced no valid JSON responses.
+
+This experiment showed that clear instructions and examples help control AI output. JSON formatting makes it easier for Python programs to process the model's responses.
