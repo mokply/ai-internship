@@ -95,3 +95,109 @@ I tested three different prompt versions using Gemini to understand how prompt i
 Version B and Version C both produced valid JSON in all three attempts. Version A produced no valid JSON responses.
 
 This experiment showed that clear instructions and examples help control AI output. JSON formatting makes it easier for Python programs to process the model's responses.
+
+## Day 3: My First Web Page with Streamlit
+
+### Objective
+Build a simple web application using Streamlit that accepts a question from the user, sends it to Gemini AI, and displays the generated answer.
+
+### 1. What I Learned
+
+Streamlit is a Python framework used to create interactive web applications without needing HTML, CSS, or JavaScript.
+
+I learned about the following Streamlit commands:
+
+- `st.title()` – Displays the main heading.
+- `st.text_area()` – Creates a text box for user input.
+- `st.selectbox()` – Creates a dropdown menu.
+- `st.button()` – Creates a clickable button.
+- `st.slider()` – Allows users to select a numerical value.
+- `st.spinner()` – Displays a loading message while processing.
+- `st.write()` – Displays text or output.
+- `st.error()` – Displays an error message.
+- `st.caption()` – Displays small supporting text.
+- `st.subheader()` – Displays a section heading.
+
+### 2. Application Created
+
+Created the file:
+
+`week1_summarizer/ask_ai.py`
+
+The application includes:
+
+- A heading: "Ask the AI".
+- A text area where users can enter questions.
+- A character counter.
+- A dropdown to select the answer style:
+  - Simple
+  - Detailed
+  - Bullet points
+- A slider to control the maximum word limit (20–200 words).
+- A button to submit questions.
+- A loading spinner while Gemini generates the answer.
+- An answer section to display the response.
+
+### 3. Running the Application
+
+Used the following command in the terminal:
+
+`streamlit run week1_summarizer/ask_ai.py`
+
+The application opened in the browser at:
+
+`http://localhost:8501`
+
+### 4. Experiments Performed
+
+**Experiment 1: Empty Input Validation**
+
+Clicked the "Get answer" button without entering a question.
+
+Result: The application displayed:
+
+`Please type a question first.`
+
+This confirmed that `st.error()` and the `if not question.strip()` condition work correctly.
+
+**Experiment 2: Maximum Word Slider**
+
+Added a slider using:
+
+`st.slider("Max words", 20, 200, 80)`
+
+Passed the selected word limit into the Gemini prompt.
+
+Result: The user can control the approximate length of the AI-generated answer.
+
+**Experiment 3: Invalid API Key**
+
+Temporarily replaced the valid Gemini API key with an incorrect key in the `.env` file.
+
+Result: The application returned a `401 UNAUTHENTICATED` error with the message:
+
+`API key not valid. Please pass a valid API key.`
+
+The traceback identified line 46 of `ask_ai.py`, where `client.models.generate_content()` sends the request.
+
+This helped me understand how API authentication errors appear and how to identify their cause.
+
+### 5. Important Concept: How Streamlit Works
+
+Streamlit reruns the Python script from top to bottom whenever a user interacts with the application.
+
+For example, clicking a button or changing a slider triggers a rerun.
+
+### 6. Key Takeaways
+
+- Learned how to build a basic interactive web application using Python and Streamlit.
+- Connected a web application to the Gemini API.
+- Learned how to collect and process user input.
+- Understood dropdowns, buttons, sliders, and loading indicators.
+- Implemented basic input validation.
+- Learned how to identify an API authentication error using a traceback.
+- Understood Streamlit's script rerun behaviour.
+
+### Day 3 Outcome
+
+Successfully created my first AI-powered web application using Streamlit. The application accepts user questions, allows custom answer styles and word limits, and displays
